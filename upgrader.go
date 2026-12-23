@@ -60,6 +60,15 @@ func (b *BrewUpgrader) Upgrade(cfg Config, version string) error {
 	upd.Stderr = os.Stderr
 	_ = upd.Run()
 
+	// Wait until the tap has this release: it is pushed a few minutes after GitHub shows it.
+	qualified := b.Cask
+	if cfg.HomebrewTap != "" {
+		qualified = cfg.HomebrewTap + "/" + b.Cask
+	}
+	if err := waitForTap(qualified, version, cfg.BinaryName); err != nil {
+		return err
+	}
+
 	cmd := execCommand("brew", "upgrade", b.Cask)
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
