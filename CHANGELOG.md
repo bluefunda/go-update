@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/bluefunda/go-update/compare/v0.1.1...v0.1.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **brew:** wait for the tap to publish the release instead of failing ([#9](https://github.com/bluefunda/go-update/issues/9)) ([853b00d](https://github.com/bluefunda/go-update/commit/853b00d5bb0b91d4e71cea438b4efdfb15ce4a7c))
+
 ## [0.1.1](https://github.com/bluefunda/go-update/compare/v0.1.0...v0.1.1) (2026-06-22)
 
 
